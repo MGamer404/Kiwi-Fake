@@ -1,0 +1,12 @@
+# KIWI: Monster Hunter Rise (0100B04011742000) Android readiness requirements.
+# A pack made from 16.0.2 (v2228224) on Windows: all 63,111 shaders translated, 86,316 modules valid for spirv-val. Not run on a phone yet.
+status	bring-up
+
+# Shader library capabilities (dm/tools/library_caps.py on the v-c1eff1d2d8c1 library: 63,111 modules; 30,233 vertex, 21,475 pixel, 11,271 compute, 53 geometry, 33 hull, 46 domain):
+required	feature.shaderDrawParameters	1	Shader draw parameters: all 30,233 vertex modules read them
+required	limit.maxComputeSharedMemorySize	32768	Compute shared memory: 9 compute modules take 32,768 bytes
+degraded	feature.shaderStorageImageWriteWithoutFormat	1	Storage image writes without a format: 911 shader modules use them
+degraded	feature.tessellationShader	1	Tessellation: 79 shader modules use it; without it those draws are skipped
+degraded	feature.geometryShader	1	Geometry shaders: 55 shader modules use them; without it those draws are skipped
+degraded	feature.shaderInt64	1	64-bit integers: 63 shader modules use them
+degraded	feature.bufferDeviceAddress	1	Buffer device addresses: 63 shader modules use them

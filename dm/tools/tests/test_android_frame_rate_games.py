@@ -104,7 +104,8 @@ def run_harness(titles):
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / 'BuildConfig.java').write_text(STUB)
         (Path(d) / 'FrameRateGames.java').write_text(HARNESS)
-        (Path(d) / 'table.tsv').write_text(table(titles), encoding='utf-8')
+        # KIWI: LF (a Windows text write would turn the table's tabs' lines into CRLF, and Profile.parse's split('\n') would keep the CR in the last column)
+        (Path(d) / 'table.tsv').write_text(table(titles), encoding='utf-8', newline='\n')
         subprocess.run(['javac', '-encoding', 'UTF-8', '-d', d, str(JAVA / 'Profile.java'), str(JAVA / 'FrameRateCaps.java'), str(Path(d) / 'BuildConfig.java'), str(Path(d) / 'FrameRateGames.java')],
                        check=True, capture_output=True, text=True)
         r = subprocess.run(['java', '-cp', d, 'hernandez.kiwinative.FrameRateGames', str(Path(d) / 'table.tsv')], capture_output=True, text=True, check=True)
@@ -279,6 +280,8 @@ EXPECTED = {
     '01004BC0166CC000': ('CRISIS CORE –FINAL FANTASY VII– REUNION', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
     '0100ACD0163D0000': ('Batman: Arkham Knight', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
     '010057D006492000': ('OCTOPATH TRAVELER', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
+    # KIWI: Monster Hunter Rise, on the Android release list from 0.1.9
+    '0100B04011742000': ('Monster Hunter Rise', 'target', '-', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'profile 60', '-'),
 }
 
 if __name__ == '__main__':

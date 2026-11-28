@@ -2,6 +2,9 @@
 
 Update 16.0.2 (v2228224, Sunbreak included) over the base game, SDK 11.4.3. Capcom's RE Engine on NVN. Modules `main` (314 MB, 125 MB of text), `subsdk0` (the movie library, NintendoSDK_movie 11.4.3) and `sdk`; `subsdk0` and `sdk` are the same builds as Metroid Dread's ([010093801237C000](../010093801237C000/README.md)) and 13 Sentinels' ([01003FC01670C000](../01003FC01670C000/README.md)). The base game is an XCI (cartridge dump), the update an NSP, and its 252 DLC NSPs are licences only; only the merged 16.0.2 copy is extracted. Plays on the iPhone; 60 fps (30 on the Switch) through the host's write of the engine's frame limit.
 
+<!-- KIWI: Android, on the release list from 0.1.9 (2026-11-28) -->
+**Android: the pack builds; not yet run on a phone.** The game is on the release list from 0.1.9 (`kiwi/release-titles.txt`, so a default APK carries its host); its [`readiness.tsv`](readiness.tsv) is `bring-up` and lists the features its shader library uses. A pack made from the base NSP and the 16.0.2 update NSP (the importer's `.nup` of 19.71 GiB, 24 files, `nximport_cli verify` ok) rewrote `main`, `subsdk0` and `sdk` with `patch_nso.py --target android` from build `c9a3dd77…` (`main.fixups.tsv` has `TARGET_ANDROID 1`) and split the same 63,111 shaders the profile's map lists; the Vulkan library holds 86,316 modules (1,144 MB, 4,063 MB of SPIR-V) and every one is valid for `spirv-val`, and the pack is 1,410 MiB. The test APK builds with its host and profile. A first run on a phone, on the system driver and on Turnip, its frame rate and its `[RED]` lines are open.
+
 ## What it needs
 
 | Setting | Where | Why |

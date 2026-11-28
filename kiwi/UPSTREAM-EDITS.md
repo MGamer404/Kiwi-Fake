@@ -3335,3 +3335,17 @@ view (Settings › Developer) shows the testers' toasts and the in-game menu's t
 | `android/app/src/main/java/hernandez/kiwinative/MainActivity.java` | 1 | the ignored adb command's toast with Developer view only | `// KIWI:` |
 | `android/app/src/main/java/hernandez/kiwinative/SidePanel.java` | 4 | the two "DM_CTL is off" notes, the cap line and the frame generation state (`DevView.panel`, `DevView.frameGen`) | `// KIWI:` |
 | `android/app/src/main/java/hernandez/kiwinative/Lsfg.java` | 2 | "Not in this build" and the mode line through `DevView.panel` | `// KIWI:` / `/* KIWI */` |
+
+### Monster Hunter Rise on the Android release list (2026-11-28)
+
+The upstream profile predates Kiwi Native: its note and tables were brought up on the Mac and iPhone. This change adds it to the Android release list and proves the PC-side build from the 16.0.2 update: `nximport_cli` made a 19.71 GiB `.nup` from the base NSP and the update NSP (`verify` ok), the Android rewriter rewrote `main`, `subsdk0` and `sdk` from `main` build `c9a3dd77...`, the split read the same 63,111 shaders the profile's map lists, and `vk_android_build.py` translated them into a 1,144 MB library of 86,316 modules, every one valid for `spirv-val`; the pack is 1,410 MiB. A `readiness.tsv` gives it `status bring-up` and the features the library reports (`library_caps.py`); the game has not been run on a phone yet, so the note says so. The frame rate test pins the profile's target list (60, 45, 40, 30, 20, 15; the RE Engine row is a rate kind). Its generated table is now written with LF on Windows: a CRLF table left a `\r` in the last profile column, which the test's `Profile.parse` split on `\n` kept, and 45 disappeared from the list.
+
+| File | Hunks | Change | Marker |
+|---|---|---|---|
+| `android/app/gradle.properties` | 1 | `nxGames` gains `0100B04011742000`; the count comment goes | `# KIWI:` |
+| `dm/games/0100B04011742000/README.md` | 1 | Android: on the release list from 0.1.9, the PC build's results, not run on a phone | `<!-- KIWI: ... -->` |
+| `dm/games/0100B04011742000/readiness.tsv` | new file | `status bring-up` and the shader library's feature rows | `# KIWI:` header |
+| `dm/games/README.md` | 1 | the game's row says it is on the Android release list | `<!-- KIWI: ... -->` |
+| `dm/tools/tests/test_android_frame_rate_games.py` | 2 | Monster Hunter Rise's pinned caps; `table.tsv` written with LF (Windows CRLF kept a `\r` in the last column) | `# KIWI:` |
+
+Kiwi's own files, no marker: `kiwi/release-titles.txt`, `kiwi/games.tsv`, `kiwi/games.json`, `android/app/src/kiwi/res/raw/kiwi_games.json`, `kiwi/docs/README.github.md`; `README.md`'s table and the issue forms are generated (`games_catalog.py`, `issue_forms.py`). The profile's `game.tsv` and generated shader tables are unchanged.
