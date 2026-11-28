@@ -282,6 +282,8 @@ EXPECTED = {
     '010057D006492000': ('OCTOPATH TRAVELER', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
     # KIWI: Monster Hunter Rise, on the Android release list from 0.1.9
     '0100B04011742000': ('Monster Hunter Rise', 'target', '-', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'own,60,45,40,30,20,15', 'profile 60', '-'),
+    # KIWI: Torchlight II, provisional Android profile
+    '010090400D366000': ('Torchlight II', 'target', '-', 'own,60,30,20,15', 'own,60,30,20,15', 'own,60,30,20,15', '60', '-'),
 }
 
 if __name__ == '__main__':
